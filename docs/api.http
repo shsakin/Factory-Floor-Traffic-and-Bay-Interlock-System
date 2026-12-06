@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:8000
+@junctionId = junction-a
+
+### Health
+GET {{baseUrl}}/api/health
+
+### List junctions
+GET {{baseUrl}}/api/junctions
+
+### Create a junction
+POST {{baseUrl}}/api/junctions
+Content-Type: application/json
+
+{
+  "id": "junction-b",
+  "name": "Junction B"
+}
+
+### Get a junction snapshot
+GET {{baseUrl}}/api/junctions/{{junctionId}}
+
+### Vehicle arrival
+POST {{baseUrl}}/api/telemetry/events
+Content-Type: application/json
+
+{
+  "event_id": "event-001",
+  "junction_id": "{{junctionId}}",
+  "event_type": "VEHICLE_ARRIVED",
+  "vehicle_id": "truck-001",
+  "vehicle_type": "TRUCK",
+  "direction": "N",
+  "sequence_no": 1,
+  "timestamp": "2026-01-01T12:00:00Z"
+}
+
+### Request a manual green
+POST {{baseUrl}}/api/junctions/{{junctionId}}/commands
+Content-Type: application/json
+
+{
+  "command_type": "MANUAL_GREEN_REQUEST",
+  "direction": "S",
+  "operator_id": "operator-1",
+  "duration_seconds": 60
+}
+
+### Simulate controller NACK
+POST {{baseUrl}}/api/controller/ack
+Content-Type: application/json
+
+{
+  "junction_id": "{{junctionId}}",
+  "response": "NACK"
+}
+
+### Read audit history
+GET {{baseUrl}}/api/junctions/{{junctionId}}/history?limit=100
