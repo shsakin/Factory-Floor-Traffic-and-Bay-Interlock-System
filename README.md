@@ -123,20 +123,21 @@ If another instance already holds the advisory lock, this process stays standby 
 
 ## 5. Implementation Status & Next Steps
 
-Status reflects code and tests in this workspace; “Partial” means implemented but not fully covered by acceptance testing.
+“Done” means the listed behavior is implemented and has focused test coverage. “Partial” means core code exists, but an acceptance area, edge case, or end-to-end check remains.
 
 | Area | Status | Notes |
 |---|---|---|
 | Domain engine, scheduler, signal invariants | Partial | Core phase, scoring, emergency, manual, and fail-safe behavior implemented; broader state-machine matrix remains. |
-| Telemetry validation, dedupe, ordering | Partial | API validation, global event-ID dedupe, per-vehicle sequence handling, and tombstones implemented. |
-| Per-junction actor, ticker, and persistence | Partial | Serialized actors and transaction-per-step persistence implemented; PostgreSQL-backed concurrent requests tested. |
+| Telemetry validation, dedupe, ordering | Done | Validation, global event-ID dedupe, per-vehicle sequence handling, and early-clear tombstones have focused tests. |
+| PostgreSQL schema, state persistence, audit immutability | Done | State/history persistence, append-only audit trigger, and restart behavior have PostgreSQL integration coverage. |
+| Junction creation and filtered history API | Done | Creation, duplicate-ID conflict, history filtering, and audit records have API integration coverage. |
+| Per-junction actor, ticker, and optimistic-lock recovery | Partial | Requests are serialized and concurrent requests are tested; handling an unexpected version conflict still needs more coverage. |
 | Controller simulation and degraded recovery | Partial | ACK/NACK/OFFLINE/delay, timeout, fail-safe, and recovery paths implemented; full failure matrix remains. |
-| Crash recovery and advisory-lock standby | Partial | Startup reconciliation, queue/history persistence, and standby takeover tested; lock-loss behavior still needs broader testing. |
-| API, history, and junction creation | Partial | Endpoints and filters implemented and integration-tested; full API contract coverage remains. |
+| Crash recovery and advisory-lock standby | Partial | Startup reconciliation, queue/history persistence, and standby takeover are tested; lock-loss behavior needs broader testing. |
+| Full API contract coverage | Partial | Core routes are implemented; some command/controller error and boundary cases remain to be tested. |
 | Operator console and concurrent stress test | Partial | Polling dashboard, controls, visible controller-simulator selection, and stress test are implemented; full browser acceptance remains. |
-| Backend tests | Partial | Domain and PostgreSQL integration tests are included; run the commands below to see current results. |
-| Docker Compose local run | Done | Built and started successfully with the Compose PostgreSQL 16 service; health endpoint returned `status: ok`, `role: active`, `db: up`. |
-| API examples and configuration | Partial | Sample requests are in `docs/api.http`; local environment values are documented below and in `.env.example`. |
+| Backend test coverage | Partial | The default run currently passes 13 domain tests. Nine PostgreSQL integration tests are opt-in; rerun them against the Compose PostgreSQL 16 database using the instructions below. |
+
 
 ## Using the operator console
 
