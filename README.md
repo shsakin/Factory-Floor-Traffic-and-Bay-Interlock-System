@@ -136,7 +136,7 @@ If another instance already holds the advisory lock, this process stays standby 
 | Crash recovery and advisory-lock standby | Partial | Startup reconciliation, queue/history persistence, and standby takeover are tested; lock-loss behavior needs broader testing. |
 | Full API contract coverage | Partial | Core routes are implemented; some command/controller error and boundary cases remain to be tested. |
 | Operator console and concurrent stress test | Partial | Polling dashboard, controls, visible controller-simulator selection, and stress test are implemented; full browser acceptance remains. |
-| Backend test coverage | Partial | The default run currently passes 13 domain tests. Nine PostgreSQL integration tests are opt-in; rerun them against the Compose PostgreSQL 16 database using the instructions below. |
+
 
 
 ## Using the operator console
@@ -208,7 +208,7 @@ The integration tests create junctions and audit records. Never point `TEST_DATA
 
 ## Project limitations and next steps
 
-This is a simulation with no authentication and no physical controller connection. The most useful remaining work is to expand edge-case coverage for manual/emergency/controller arbitration, complete browser-driven acceptance checks for the operator workflows and stress test, and add further restart/lock-loss tests. The repository's broader design notes are in [`Project reqs.md`](./Project%20reqs.md).
+This is a simulation with no authentication and no physical controller connection. The most useful remaining work is to expand edge-case coverage for manual/emergency/controller arbitration, complete browser-driven acceptance checks for the operator workflows and stress test, and add further restart/lock-loss tests.
 
 ## AI / Tool Usage
 
